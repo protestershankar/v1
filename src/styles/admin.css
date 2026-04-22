@@ -1,0 +1,10 @@
+/* ============================================================
+   ADMIN PANEL STYLES — Tailwind @apply only, no raw CSS values.
+   All tokens come from @theme in index.css (bg-admin-*, etc.)
+   Dynamic gp-* values use arbitrary [var(--gp-*)] syntax.
+   ============================================================ */
+
+@import "./admin/layout.css";
+@import "./admin/components.css";
+@import "./admin/forms.css";
+@import "./admin/tables.css";

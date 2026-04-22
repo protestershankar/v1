@@ -1,0 +1,102 @@
+/* ==========================================================
+   COMMUNITY MODULE STYLES
+   Community Hub, Branches, Channels, Groups, Chat
+   ========================================================== */
+
+/* Custom scrollbar for community panels */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--theme-border);
+  border-radius: 999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-primary);
+}
+
+/* Hide scrollbar utility (for horizontal scroll strips) */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Community card hover lift */
+.community-card-lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.community-card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.08);
+}
+
+/* Chat container */
+.community-chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--theme-card);
+}
+
+/* Channel sidebar */
+.community-sidebar {
+  background-color: var(--theme-bg-alt);
+  border-right: 1px solid var(--theme-border);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+/* Individual message styling */
+.community-message {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  transition: background-color 0.15s;
+}
+.community-message:hover {
+  background-color: var(--theme-bg-alt);
+}
+.community-message-content {
+  flex: 1;
+  min-width: 0;
+}
+.community-message-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+.community-message-author {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--theme-text);
+}
+.community-message-time {
+  font-size: 0.6875rem;
+  color: var(--theme-text-muted);
+}
+.community-message-text {
+  font-size: 0.875rem;
+  color: var(--theme-text);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+/* Live presence dot */
+.community-online-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  border: 2px solid var(--theme-card);
+  flex-shrink: 0;
+}

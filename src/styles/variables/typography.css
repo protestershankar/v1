@@ -1,0 +1,41 @@
+/* ==========================================================
+   TYPOGRAPHY VARIABLES (SCALE & TOKENS)
+   ========================================================== */
+
+:root {
+  /* ── Typography Tokens ── */
+  --font-heading:         'Outfit', 'Rajdhani', 'Roboto', sans-serif;
+  --font-body:            'Inter', 'Roboto', system-ui, -apple-system, sans-serif;
+
+  /* ── Typography Scale ── */
+  --text-xs:              0.75rem;
+  --text-sm:              0.875rem;
+  --text-base:            1rem;
+  --text-lg:              1.125rem;
+  --text-xl:              1.25rem;
+  --text-2xl:             1.5rem;
+  --text-3xl:             1.875rem;
+  --text-4xl:             2.25rem;
+  --text-5xl:             3rem;
+  --text-6xl:             3.75rem;
+
+  --leading-tight:        1.1;
+  --leading-snug:         1.3;
+  --leading-normal:       1.5;
+  --leading-relaxed:      1.625;
+
+  --tracking-tighter:     -0.05em;
+  --tracking-tight:       -0.025em;
+  --tracking-normal:      0em;
+  --tracking-wide:        0.025em;
+  --tracking-wider:       0.05em;
+  --tracking-widest:      0.1em;
+
+  --font-display: "Outfit", "Rajdhani", "Roboto", sans-serif;
+  --text-7xl: 4.5rem;
+  --text-8xl: 6rem;
+  --leading-loose: 1.8;
+  --tracking-tightest: -0.06em;
+  --weight-display: 900;
+  --weight-black: 800;
+}

@@ -1,0 +1,79 @@
+/* ── BLOG PAGES ─────────────────────────────────────────── */
+
+@layer components {
+
+.bl-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--theme-text);
+  margin-bottom: 0.5rem;
+}
+
+.bl-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  background-color: var(--theme-primary);
+  color: var(--theme-text-inverse);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0.125rem;
+  transition: background-color 0.2s;
+}
+
+.bl-btn-primary:hover {
+  background-color: var(--theme-primary-dark);
+}
+
+.bl-btn-primary:disabled {
+  background-color: var(--theme-primary-light);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bl-btn-outline {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--theme-border);
+  color: var(--theme-text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0.125rem;
+  transition: background-color 0.2s;
+  background-color: transparent;
+}
+
+.bl-btn-outline:hover {
+  background-color: var(--theme-bg-alt);
+}
+
+.bl-icon-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--theme-border);
+  border-radius: 9999px;
+  color: var(--theme-text);
+  transition: background-color 0.2s;
+  background-color: transparent;
+}
+
+.bl-icon-btn:hover {
+  background-color: var(--theme-bg-alt);
+}
+
+.bl-icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+} /* end @layer components */

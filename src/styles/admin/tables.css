@@ -1,0 +1,53 @@
+@layer components {
+
+  /* ── TABLE ───────────────────────────────────────────────── */
+  .admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--theme-border);
+    border-radius: 0.5rem;
+    background-color: var(--theme-card);
+  }
+  .admin-table {
+    width: 100%;
+    font-size: 13px;
+    border-collapse: collapse;
+  }
+  .admin-table thead tr {
+    background-color: var(--theme-bg-alt);
+  }
+  .admin-table thead th {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--theme-text-muted);
+    border-bottom: 1px solid var(--theme-border);
+    white-space: nowrap;
+  }
+  .admin-table tbody tr {
+    border-bottom: 1px solid var(--theme-border);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+  .admin-table tbody tr:hover {
+    background-color: var(--theme-bg-alt);
+  }
+  .admin-table tbody tr:last-child {
+    border-bottom-width: 0px;
+  }
+  .admin-table tbody td {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    color: var(--theme-text);
+    white-space: nowrap;
+  }
+}

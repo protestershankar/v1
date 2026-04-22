@@ -1,0 +1,62 @@
+.gzs-navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+.gzs-navbar.transparent {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+.gzs-navbar.scrolled {
+  background: rgba(255,255,255,0.95);
+  border-bottom: 1px solid #E2E8F0;
+  backdrop-filter: blur(8px);
+}
+.gzs-navbar.transparent .nav-link { color: rgba(255,255,255,0.85); }
+.gzs-navbar.transparent .nav-link:hover { color: #FFFFFF; }
+.gzs-navbar.scrolled .nav-link { color: #374151; }
+.gzs-navbar.scrolled .nav-link:hover { color: #1D6ADB; }
+.nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.nav-btn-signup {
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  border: 1.5px solid currentColor;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  background: transparent;
+}
+.nav-btn-login {
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  background-color: var(--theme-primary, #1D6ADB);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1.5px solid var(--theme-primary, #1D6ADB);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  &:hover { background-color: var(--theme-primary-dark, #1558B8); }
+}
+/* Keep existing mobile tab bar styles below — do not remove them */
+.navbar-container { max-width: var(--container-max-w, 80rem); margin: 0 auto; padding: 0 2.5rem; display: flex; align-items: center; justify-content: space-between; }
+.navbar-link { display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.5rem; border-radius: 0.75rem; font-size: 0.625rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; transition: all 0.3s ease; color: var(--neutral-400); text-decoration: none; }
+.navbar-link:hover { color: var(--theme-primary); background-color: var(--neutral-50); }
+.navbar-link.active { background-color: var(--theme-primary); color: var(--theme-text-inverse, #000); box-shadow: 0 10px 15px -3px color-mix(in srgb, var(--theme-primary), transparent 80%); }
+.navbar-action-btn { width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center; border-radius: 0.75rem; color: var(--neutral-400); transition: all 0.3s ease; }
+.navbar-action-btn:hover { background-color: var(--neutral-50); color: var(--theme-primary); }
+.mobile-tab-bar { position: fixed; bottom: 0; left: 0; width: 100%; height: 4.5rem; background-color: var(--color-white); border-top: 1px solid var(--neutral-100); display: flex; align-items: center; justify-content: space-around; padding: 0 1rem; z-index: 100; backdrop-filter: blur(20px); }
+.mobile-tab-item { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; color: var(--neutral-400); font-size: 0.6rem; font-weight: 800; text-transform: uppercase; }
+.mobile-tab-item.active { color: var(--theme-primary); }

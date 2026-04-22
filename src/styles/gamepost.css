@@ -1,0 +1,235 @@
+/* ==========================================================
+   GAMEPOST PAGE STYLES
+   Animations, Transitions, and Custom Gradients
+   ========================================================== */
+
+@layer components {
+
+/* Main Background Gradient for the light theme */
+.gp-page-bg {
+    background-color: var(--gp-bg-page, #ffffff);
+    background-image: radial-gradient(circle at 50% 0%, var(--gp-primary-alpha-low) 0%, transparent 80%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    color: var(--theme-text, #1a1a1a);
+}
+
+/* Subtle light mesh/tech texture overlay */
+.gp-light-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 0;
+    pointer-events: none;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+/* Background Glowing Blobs - Elegant Light Version */
+.gp-bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+    pointer-events: none;
+    animation: lightFloat 25s ease-in-out infinite alternate;
+}
+
+.gp-bg-blob-1 { 
+    top: -5%; right: -5%; width: 700px; height: 700px; 
+    background: radial-gradient(circle, var(--gp-primaryLight) 0%, transparent 70%);
+    opacity: 0.15; 
+}
+.gp-bg-blob-2 { 
+    bottom: -10%; left: -10%; width: 900px; height: 900px; 
+    background: radial-gradient(circle, var(--gp-primary) 0%, transparent 70%);
+    opacity: 0.1; 
+    animation-delay: -8s;
+}
+.gp-bg-blob-3 { 
+    top: 40%; left: 15%; width: 600px; height: 600px; 
+    background: radial-gradient(circle, var(--gp-primaryDark) 0%, transparent 70%);
+    opacity: 0.08; 
+    animation-delay: -15s;
+}
+
+@keyframes lightFloat {
+    0% { transform: translate(0, 0) scale(1); filter: blur(100px); }
+    50% { transform: translate(-40px, 50px) scale(1.1); filter: blur(120px); }
+    100% { transform: translate(30px, -30px) scale(0.95); filter: blur(90px); }
+}
+
+/* Animations */
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleUp {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Base structural animations for sections */
+.gp-animate-in {
+    opacity: 0;
+    animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.gp-animate-right {
+    opacity: 0;
+    animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.gp-animate-scale {
+    opacity: 0;
+    animation: scaleUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Card hover transitions */
+.gp-card-hover {
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    border: 1px solid var(--gp-border);
+}
+
+.gp-card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -10px var(--gp-primary-alpha);
+    border-color: var(--gp-primary);
+    background: white;
+}
+
+/* Button & Interactive element transitions */
+.gp-btn-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gp-btn-transition:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px -5px var(--gp-primary-alpha);
+}
+
+.gp-btn-transition:active {
+    transform: translateY(0);
+}
+
+/* Section Specific Hacks */
+.gp-hero-title {
+    font-family: 'Bebas Neue', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.gp-section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gp-primary);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.gp-meta-card {
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    border-radius: 16px;
+    padding: 2rem;
+}
+
+/* Continuous Scroll Animation */
+@keyframes continuousScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.animate-continuous-scroll {
+    animation: continuousScroll 30s linear infinite;
+    display: flex;
+    width: max-content;
+}
+
+.animate-continuous-scroll:hover {
+    animation-play-state: paused;
+}
+
+/* Glitch Hover Effect */
+.gp-glitch-hover {
+    position: relative;
+    overflow: hidden;
+}
+
+.gp-glitch-hover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.gp-glitch-hover:hover::before {
+    left: 150%;
+}
+
+/* Gaming glow button */
+.gp-glow-btn {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.gp-glow-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, var(--gp-primary) 10%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: -1;
+    transform: scale(0.5);
+}
+
+.gp-glow-btn:hover::after {
+    opacity: 0.4;
+    transform: scale(1);
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(0.9); opacity: 0.3; }
+    50% { transform: scale(1.1); opacity: 0.6; }
+    100% { transform: scale(0.9); opacity: 0.3; }
+}
+
+/* Neon text shadow */
+.gp-neon-text {
+    text-shadow: 0 0 10px var(--gp-primary), 0 0 20px var(--gp-primary-alpha), 0 0 40px var(--gp-primary-alpha);
+}
+
+/* Hero Breathe Animation */
+@keyframes heroBreathe {
+    0% { transform: scale(1.05); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1.05); }
+}
+
+.animate-hero-breathe {
+    animation: heroBreathe 10s ease-in-out infinite;
+}
+
+} /* end @layer components */
